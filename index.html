@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>דן ורוני | החתונה</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Heebo:wght@200;300;400;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <header class="hero" id="home">
+        <div class="hero-content fade-in">
+            <div class="ornament">✦</div>
+            <h1 class="names">דן <span class="amp">&amp;</span> רוני</h1>
+            <div class="divider-line"></div>
+            <p class="date">י״ב בתשרי תשפ״ז <span class="date-sep">|</span> 14.10.2026</p>
+            <p class="venue-teaser">גני רוזווד, תל אביב</p>
+        </div>
+        <a href="#details" class="scroll-indicator">
+            <span>גלול למטה</span>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </a>
+    </header>
+
+    <!-- Event Details -->
+    <section id="details" class="section">
+        <div class="container">
+            <p class="section-label fade-in">פרטי האירוע</p>
+            <h2 class="section-title fade-in">מתי ואיפה?</h2>
+            
+            <div class="details-wrapper fade-in">
+                <div class="detail-block">
+                    <span class="detail-label">תאריך</span>
+                    <span class="detail-value">יום רביעי, 14 באוקטובר 2026</span>
+                </div>
+                <div class="detail-divider"></div>
+                <div class="detail-block">
+                    <span class="detail-label">שעת הגעה</span>
+                    <span class="detail-value">19:00</span>
+                </div>
+                <div class="detail-divider"></div>
+                <div class="detail-block">
+                    <span class="detail-label">מקום</span>
+                    <span class="detail-value">גני רוזווד</span>
+                    <span class="detail-sub">רחוב הגנים 123, תל אביב</span>
+                </div>
+            </div>
+            
+            <a href="#" class="btn-outline fade-in">ניווט לאולם</a>
+        </div>
+    </section>
+
+    <!-- Schedule -->
+    <section id="schedule" class="section section-cream">
+        <div class="container">
+            <p class="section-label fade-in">סדר היום</p>
+            <h2 class="section-title fade-in">מה צפוי לנו</h2>
+            
+            <div class="schedule-grid fade-in">
+                <div class="schedule-item">
+                    <span class="schedule-time">19:00</span>
+                    <span class="schedule-title">התכנסות</span>
+                </div>
+                <div class="schedule-item">
+                    <span class="schedule-time">19:30</span>
+                    <span class="schedule-title">קבלת פנים</span>
+                </div>
+                <div class="schedule-item highlight">
+                    <span class="schedule-time">20:30</span>
+                    <span class="schedule-title">חופה וקידושין</span>
+                </div>
+                <div class="schedule-item">
+                    <span class="schedule-time">21:00</span>
+                    <span class="schedule-title">ארוחת ערב</span>
+                </div>
+                <div class="schedule-item">
+                    <span class="schedule-time">23:00</span>
+                    <span class="schedule-title">ריקודים ומסיבה</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- RSVP Section -->
+    <section id="rsvp" class="section section-dark">
+        <div class="container max-w-500">
+            <p class="section-label light fade-in">נשמח לראותכם</p>
+            <h2 class="section-title light fade-in">אישור הגעה</h2>
+            <p class="rsvp-deadline fade-in">נא לאשר עד 1.9.2026</p>
+            
+            <form id="rsvpForm" class="rsvp-form fade-in">
+                <div class="form-row">
+                    <input type="text" id="name" placeholder="שם מלא" required>
+                </div>
+                
+                <div class="form-row">
+                    <input type="tel" id="phone" placeholder="טלפון" required>
+                </div>
+                
+                <div class="form-row guests-row">
+                    <label>מספר מוזמנים</label>
+                    <div class="guests-picker">
+                        <button type="button" class="guest-btn minus">−</button>
+                        <span id="guestCount">2</span>
+                        <button type="button" class="guest-btn plus">+</button>
+                    </div>
+                </div>
+                
+                <div class="form-row dietary-row">
+                    <input type="text" id="dietary" placeholder="הערות / מנה מיוחדת (לא חובה)">
+                </div>
+
+                <button type="submit" class="btn-primary">אישור הגעה</button>
+                
+                <p class="rsvp-alt">או התקשרו: <a href="tel:0501234567">050-123-4567</a></p>
+            </form>
+            <div id="formFeedback" class="hidden">
+                <div class="success-icon">✓</div>
+                <p>תודה! נתראה באירוע</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-names">ד & ר</div>
+        <p>נתראה בחתונה!</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,541 @@
+:root {
+    /* Refined Color Palette */
+    --bg-cream: #F9F7F4;
+    --bg-white: #FFFFFF;
+    --bg-dark: #2C2C2C;
+    --text-dark: #1A1A1A;
+    --text-body: #4A4A4A;
+    --text-muted: #8A8A8A;
+    --text-light: #F5F5F5;
+    --accent: #9B8B7A;
+    --accent-light: #C4B8AB;
+    --border: #E8E4DF;
+    --gold: #B8A88A;
+}
+
+/* Reset */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-cream);
+    color: var(--text-body);
+    font-family: 'Heebo', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    direction: rtl;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Typography */
+h1, h2, h3 {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--text-dark);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+}
+
+.section-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+}
+
+.section-label.light {
+    color: var(--accent-light);
+}
+
+.section-title {
+    font-size: clamp(2rem, 5vw, 3rem);
+    margin-bottom: 3rem;
+    font-weight: 300;
+}
+
+.section-title.light {
+    color: var(--text-light);
+}
+
+/* Layout */
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px;
+    text-align: center;
+}
+
+.max-w-500 {
+    max-width: 500px;
+}
+
+.section {
+    padding: 100px 0;
+}
+
+.section-cream {
+    background: var(--bg-white);
+}
+
+.section-dark {
+    background: var(--bg-dark);
+}
+
+/* ==================== HERO ==================== */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 24px;
+    background: var(--bg-cream);
+    position: relative;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.ornament {
+    font-size: 1.5rem;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    opacity: 0.7;
+}
+
+.names {
+    font-size: clamp(3.5rem, 12vw, 7rem);
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+}
+
+.amp {
+    font-style: italic;
+    color: var(--gold);
+    font-size: 0.6em;
+    vertical-align: middle;
+    margin: 0 0.1em;
+}
+
+.divider-line {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin: 0 auto 1.5rem;
+    opacity: 0.5;
+}
+
+.date {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--text-body);
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+}
+
+.date-sep {
+    margin: 0 0.5em;
+    opacity: 0.3;
+}
+
+.venue-teaser {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    opacity: 0.6;
+    transition: opacity 0.3s;
+}
+
+.scroll-indicator:hover {
+    opacity: 1;
+}
+
+.scroll-indicator svg {
+    animation: float 2s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+}
+
+/* ==================== DETAILS ==================== */
+.details-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.detail-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.detail-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+}
+
+.detail-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    color: var(--text-dark);
+}
+
+.detail-sub {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.detail-divider {
+    width: 40px;
+    height: 1px;
+    background: var(--border);
+    margin: 0 auto;
+}
+
+.btn-outline {
+    display: inline-block;
+    padding: 14px 36px;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+.btn-outline:hover {
+    background: var(--accent);
+    color: white;
+}
+
+/* ==================== SCHEDULE ==================== */
+.schedule-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.schedule-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.schedule-item:last-child {
+    border-bottom: none;
+}
+
+.schedule-item.highlight {
+    background: linear-gradient(90deg, transparent, rgba(184, 168, 138, 0.08), transparent);
+    margin: 0 -20px;
+    padding: 1.25rem 20px;
+    border-radius: 4px;
+}
+
+.schedule-time {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    color: var(--gold);
+    min-width: 70px;
+}
+
+.schedule-title {
+    font-size: 1rem;
+    color: var(--text-dark);
+}
+
+/* ==================== GALLERY ==================== */
+.gallery-section {
+    padding-bottom: 80px;
+    overflow: hidden;
+}
+
+.gallery-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding: 20px 0;
+}
+
+.gallery-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.gallery-track {
+    display: flex;
+    gap: 16px;
+    padding: 0 24px;
+    width: max-content;
+}
+
+.gallery-track img {
+    width: 280px;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 4px;
+    flex-shrink: 0;
+    filter: grayscale(20%);
+    transition: filter 0.4s, transform 0.4s;
+}
+
+.gallery-track img:hover {
+    filter: grayscale(0%);
+    transform: scale(1.02);
+}
+
+/* ==================== RSVP ==================== */
+.rsvp-deadline {
+    color: var(--accent-light);
+    font-size: 0.85rem;
+    margin-bottom: 2.5rem;
+    opacity: 0.8;
+}
+
+.rsvp-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.form-row input[type="text"],
+.form-row input[type="tel"] {
+    width: 100%;
+    padding: 16px 20px;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 4px;
+    background: rgba(255,255,255,0.05);
+    color: white;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.3s, background 0.3s;
+    text-align: right;
+}
+
+.form-row input::placeholder {
+    color: rgba(255,255,255,0.4);
+}
+
+.form-row input:focus {
+    outline: none;
+    border-color: var(--gold);
+    background: rgba(255,255,255,0.08);
+}
+
+.guests-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.guests-row label {
+    color: var(--text-light);
+    font-size: 0.95rem;
+}
+
+.guests-picker {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.guest-btn {
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 50%;
+    background: transparent;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.guest-btn:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: var(--gold);
+}
+
+#guestCount {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    color: white;
+    min-width: 30px;
+    text-align: center;
+}
+
+.dietary-row input {
+    border: none !important;
+    border-bottom: 1px solid rgba(255,255,255,0.15) !important;
+    border-radius: 0 !important;
+    padding: 16px 0 !important;
+    background: transparent !important;
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 18px;
+    margin-top: 1.5rem;
+    border: none;
+    background: var(--gold);
+    color: var(--bg-dark);
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.btn-primary:hover {
+    background: #C9BA9C;
+    transform: translateY(-1px);
+}
+
+.rsvp-alt {
+    margin-top: 2rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.rsvp-alt a {
+    color: var(--accent-light);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s;
+}
+
+.rsvp-alt a:hover {
+    border-color: var(--accent-light);
+}
+
+.hidden {
+    display: none;
+}
+
+#formFeedback {
+    text-align: center;
+    padding: 3rem 0;
+}
+
+.success-icon {
+    width: 60px;
+    height: 60px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: var(--gold);
+    margin: 0 auto 1.5rem;
+}
+
+#formFeedback p {
+    color: var(--text-light);
+    font-size: 1.1rem;
+}
+
+/* ==================== FOOTER ==================== */
+footer {
+    background: var(--bg-cream);
+    text-align: center;
+    padding: 60px 24px;
+}
+
+.footer-names {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.2em;
+}
+
+footer p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* ==================== ANIMATIONS ==================== */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-in.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (min-width: 768px) {
+    .section {
+        padding: 140px 0;
+    }
+    
+    .details-wrapper {
+        flex-direction: row;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 4rem;
+    }
+    
+    .detail-divider {
+        width: 1px;
+        height: 60px;
+        margin: 0;
+    }
+    
+    .schedule-grid {
+        max-width: 500px;
+    }
+    
+    .gallery-track img {
+        width: 320px;
+        height: 420px;
+    }
+}
